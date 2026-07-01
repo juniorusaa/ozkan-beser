@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Özkan Beşer — Muhasebe Müdürü</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#fafaf8;--bg2:#f4f1eb;--dark:#1a1209;--card:#fff;
+  --border:#e8e0d0;--accent:#8b6914;--accent2:#b8952a;
+  --gold:linear-gradient(135deg,#8b6914,#c9a84c,#8b6914);
+  --text:#2d2416;--muted:#7a6a50;--soft:#f0ebe0;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:.9rem 6%;display:flex;align-items:center;justify-content:space-between;background:rgba(250,250,248,.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-brand{display:flex;flex-direction:column;}
+.nav-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;color:var(--dark);letter-spacing:.02em;}
+.nav-title{font-size:.68rem;color:var(--accent);font-weight:600;letter-spacing:.12em;text-transform:uppercase;}
+.nav-links{display:flex;gap:2rem;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.83rem;font-weight:500;transition:color .2s;}
+.nav-links a:hover{color:var(--accent);}
+.nav-contact{padding:.5rem 1.4rem;background:var(--dark);color:#f0e6cc;border:none;border-radius:6px;font-size:.8rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;text-decoration:none;}
+.nav-contact:hover{background:var(--accent);}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+.ham span{display:block;width:22px;height:2px;background:var(--dark);border-radius:2px;}
+.mob-nav{display:none;position:fixed;top:65px;left:0;right:0;background:#fafaf8;border-bottom:1px solid var(--border);z-index:199;padding:1.5rem 6%;flex-direction:column;gap:.8rem;}
+.mob-nav.open{display:flex;}
+.mob-nav a{color:var(--text);text-decoration:none;font-size:.95rem;padding:.65rem 0;border-bottom:1px solid var(--border);}
+
+/* HERO */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:var(--dark);position:relative;overflow:hidden;}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:9rem 6% 6rem;position:relative;z-index:2;}
+.hero-bg-pattern{position:absolute;inset:0;opacity:.04;background-image:repeating-linear-gradient(45deg,#c9a84c 0,#c9a84c 1px,transparent 0,transparent 50%);background-size:20px 20px;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.6rem;margin-bottom:2rem;}
+.hero-line{width:40px;height:1px;background:var(--accent2);}
+.hero-eyebrow-text{font-size:.7rem;font-weight:600;color:var(--accent2);letter-spacing:.2em;text-transform:uppercase;}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,5vw,5rem);font-weight:700;color:#f5ecd7;line-height:1.05;margin-bottom:.5rem;letter-spacing:-.01em;}
+h1 em{font-style:italic;color:var(--accent2);}
+.hero-role{font-family:'Cormorant Garamond',serif;font-size:clamp(1.2rem,2vw,1.6rem);color:rgba(245,236,215,.45);font-weight:400;font-style:italic;margin-bottom:2rem;}
+.hero-desc{font-size:.92rem;color:rgba(245,236,215,.55);line-height:1.9;max-width:430px;margin-bottom:2.5rem;}
+.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap;}
+.btn-gold{padding:.85rem 2rem;background:linear-gradient(135deg,#8b6914,#c9a84c);color:#fff;border:none;border-radius:6px;font-size:.88rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .25s;letter-spacing:.02em;}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(139,105,20,.4);}
+.btn-outline{padding:.85rem 2rem;background:transparent;color:#f5ecd7;border:1px solid rgba(245,236,215,.2);border-radius:6px;font-size:.88rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;text-decoration:none;display:inline-block;}
+.btn-outline:hover{border-color:var(--accent2);color:var(--accent2);}
+.hero-stats{display:flex;gap:2.5rem;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(245,236,215,.1);flex-wrap:wrap;}
+.hs{display:flex;flex-direction:column;}
+.hs-n{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:#f5ecd7;line-height:1;}
+.hs-l{font-size:.7rem;color:rgba(245,236,215,.4);margin-top:.3rem;letter-spacing:.05em;}
+
+/* HERO RIGHT */
+.hero-right{position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;}
+.hero-right-bg{position:absolute;inset:0;background:linear-gradient(135deg,rgba(139,105,20,.15),rgba(201,168,76,.08));}
+.hero-photo-wrap{position:relative;z-index:2;width:100%;height:100%;}
+.hero-photo{width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(15%) contrast(1.05);}
+.hero-photo-overlay{position:absolute;inset:0;background:linear-gradient(to right,var(--dark) 0%,transparent 30%),linear-gradient(to top,var(--dark) 0%,transparent 40%);}
+.hero-card-float{position:absolute;top:3rem;right:2rem;background:rgba(250,246,235,.95);border:1px solid rgba(139,105,20,.2);border-radius:14px;padding:1.2rem 1.4rem;backdrop-filter:blur(12px);box-shadow:0 16px 40px rgba(0,0,0,.3);animation:floatUp 4s ease-in-out infinite;}
+@keyframes floatUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hcf-top{font-size:.65rem;font-weight:700;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem;}
+.hcf-num{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--dark);line-height:1;}
+.hcf-sub{font-size:.7rem;color:var(--muted);margin-top:.2rem;}
+.hero-card-float2{position:absolute;bottom:4rem;right:2rem;background:rgba(26,18,9,.92);border:1px solid rgba(201,168,76,.25);border-radius:12px;padding:1rem 1.2rem;backdrop-filter:blur(12px);animation:floatUp 5s ease-in-out infinite .5s;}
+.hcf2-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.3rem;}
+.hcf2-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e;animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hcf2-text{font-size:.75rem;font-weight:600;color:#f5ecd7;}
+.hcf2-sub{font-size:.65rem;color:rgba(245,236,215,.4);}
+
+/* SECTION */
+section{padding:6.5rem 6%;position:relative;}
+.sec-wrap{max-width:1100px;margin:0 auto;}
+.sec-eyebrow{display:flex;align-items:center;gap:.7rem;margin-bottom:.7rem;}
+.sec-line{width:32px;height:1px;background:var(--accent);}
+.sec-tag{font-size:.68rem;font-weight:700;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;color:var(--dark);margin-bottom:.8rem;letter-spacing:-.01em;}
+.sec-sub{color:var(--muted);font-size:.92rem;line-height:1.85;max-width:560px;}
+
+/* ABOUT */
+#about{background:var(--bg);}
+.about-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:5rem;align-items:center;margin-top:3rem;}
+.about-img-side{position:relative;}
+.about-frame{border-radius:4px;overflow:hidden;position:relative;}
+.about-frame img{width:100%;height:480px;object-fit:cover;object-position:center top;display:block;filter:sepia(8%);}
+.about-frame-border{position:absolute;inset:0;border:1px solid rgba(139,105,20,.2);border-radius:4px;pointer-events:none;}
+.about-badge{position:absolute;bottom:-1.5rem;left:2rem;background:#fff;border:1px solid var(--border);border-radius:10px;padding:1rem 1.3rem;box-shadow:0 8px 24px rgba(0,0,0,.08);}
+.ab-n{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--dark);}
+.ab-l{font-size:.7rem;color:var(--muted);}
+.about-text{display:flex;flex-direction:column;gap:1.3rem;}
+.about-text p{color:var(--muted);font-size:.92rem;line-height:1.95;}
+.about-highlights{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.5rem;}
+.ahl{background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem;}
+.ahl-ic{font-size:1.1rem;margin-bottom:.4rem;}
+.ahl h4{font-size:.8rem;font-weight:700;color:var(--dark);margin-bottom:.2rem;}
+.ahl p{font-size:.72rem;color:var(--muted);line-height:1.5;}
+.sert-strip{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem;}
+.stag{padding:.28rem .7rem;border:1px solid rgba(139,105,20,.3);background:rgba(139,105,20,.05);border-radius:5px;font-size:.68rem;font-weight:600;color:var(--accent);}
+
+/* EXPERTISE */
+#expertise{background:var(--dark);}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem;margin-bottom:3rem;}
+.exp-header .sec-tag{color:var(--accent2);}
+.exp-header .sec-line{background:var(--accent2);}
+.exp-header .sec-title{color:#f5ecd7;margin-bottom:0;}
+.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.ec{background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.12);border-radius:14px;padding:1.8rem;transition:all .3s;position:relative;overflow:hidden;}
+.ec::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#8b6914,#c9a84c);transform:scaleX(0);transform-origin:left;transition:transform .35s;}
+.ec:hover{border-color:rgba(201,168,76,.3);transform:translateY(-4px);background:rgba(255,255,255,.05);}
+.ec:hover::before{transform:scaleX(1);}
+.ec-icon{width:46px;height:46px;border-radius:10px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:1.2rem;}
+.ec h3{font-size:.9rem;font-weight:700;color:#f5ecd7;margin-bottom:.5rem;}
+.ec p{font-size:.79rem;color:rgba(245,236,215,.4);line-height:1.75;}
+.ec-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.9rem;}
+.et{padding:.2rem .5rem;border-radius:4px;font-size:.63rem;font-weight:600;background:rgba(201,168,76,.08);color:rgba(201,168,76,.7);border:1px solid rgba(201,168,76,.12);}
+
+/* EXPERIENCE */
+#experience{background:var(--bg2);}
+.tl{margin-top:3rem;position:relative;padding-left:2rem;}
+.tl::before{content:'';position:absolute;left:0;top:8px;bottom:0;width:1px;background:linear-gradient(to bottom,var(--accent),transparent);}
+.tl-item{position:relative;margin-bottom:2.5rem;}
+.tl-item:last-child{margin-bottom:0;}
+.tl-dot{position:absolute;left:-2.35rem;top:.3rem;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--accent);box-shadow:0 0 0 4px rgba(139,105,20,.1);}
+.tl-period{font-size:.68rem;font-weight:700;color:var(--accent);letter-spacing:.08em;margin-bottom:.4rem;text-transform:uppercase;}
+.tl-box{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.5rem;transition:border-color .2s;}
+.tl-box:hover{border-color:rgba(139,105,20,.3);}
+.tl-role{font-size:.95rem;font-weight:700;color:var(--dark);margin-bottom:.2rem;}
+.tl-company{font-size:.8rem;color:var(--accent);font-weight:600;margin-bottom:.8rem;}
+.tl-bullets{display:flex;flex-direction:column;gap:.35rem;}
+.tlb{display:flex;align-items:flex-start;gap:.5rem;font-size:.81rem;color:var(--muted);line-height:1.65;}
+.tlb::before{content:'›';color:var(--accent);font-size:1rem;flex-shrink:0;line-height:1.4;}
+
+/* SERVICES */
+#services{background:var(--bg);}
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-top:2.5rem;}
+.svc{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.8rem;display:flex;gap:1.2rem;align-items:flex-start;transition:all .25s;}
+.svc:hover{border-color:rgba(139,105,20,.25);box-shadow:0 8px 28px rgba(139,105,20,.07);transform:translateY(-2px);}
+.svc-ic{width:44px;height:44px;border-radius:10px;background:rgba(139,105,20,.07);border:1px solid rgba(139,105,20,.15);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.svc-body h3{font-size:.9rem;font-weight:700;color:var(--dark);margin-bottom:.4rem;}
+.svc-body p{font-size:.8rem;color:var(--muted);line-height:1.7;}
+
+/* SKILLS */
+#skills{background:var(--bg2);}
+.skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2.5rem;}
+.skill-grp{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.5rem;}
+.sg-head{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.2rem;display:flex;align-items:center;gap:.5rem;}
+.sg-head::after{content:'';flex:1;height:1px;background:var(--border);}
+.sk-item{margin-bottom:.9rem;}
+.sk-item:last-child{margin-bottom:0;}
+.sk-row{display:flex;justify-content:space-between;margin-bottom:.35rem;}
+.sk-name{font-size:.8rem;color:var(--text);font-weight:500;}
+.sk-pct{font-size:.72rem;color:var(--muted);}
+.sk-bar{height:4px;background:#ede8df;border-radius:99px;overflow:hidden;}
+.sk-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#8b6914,#c9a84c);}
+
+/* TESTIMONIALS */
+#testimonials{background:var(--dark);}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.5rem;}
+.tc{background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.12);border-radius:14px;padding:1.5rem;transition:border-color .25s;}
+.tc:hover{border-color:rgba(201,168,76,.3);}
+.tc-stars{color:var(--accent2);font-size:.82rem;letter-spacing:.08em;margin-bottom:.9rem;}
+.tc-text{font-size:.83rem;color:rgba(245,236,215,.5);line-height:1.82;font-style:italic;margin-bottom:1.1rem;}
+.tc-user{display:flex;align-items:center;gap:.7rem;}
+.tc-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:#fff;flex-shrink:0;}
+.tc-name{font-size:.82rem;font-weight:700;color:#f5ecd7;}
+.tc-role{font-size:.7rem;color:rgba(245,236,215,.35);}
+
+/* CONTACT */
+#contact{background:var(--bg);}
+.contact-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;margin-top:3rem;align-items:start;}
+.contact-left p{color:var(--muted);font-size:.92rem;line-height:1.9;margin-bottom:1.5rem;}
+.ci-list{display:flex;flex-direction:column;gap:.7rem;}
+.ci-row{display:flex;align-items:center;gap:.9rem;padding:1rem 1.2rem;background:#fff;border:1px solid var(--border);border-radius:10px;transition:border-color .2s;}
+.ci-row:hover{border-color:rgba(139,105,20,.3);}
+.ci-ico{width:34px;height:34px;background:rgba(139,105,20,.07);border:1px solid rgba(139,105,20,.15);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;}
+.ci-lbl{font-size:.68rem;color:var(--muted);}
+.ci-val{font-size:.83rem;font-weight:600;color:var(--dark);}
+.contact-form{display:flex;flex-direction:column;gap:.9rem;}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;}
+.fg{display:flex;flex-direction:column;gap:.32rem;}
+.fg label{font-size:.7rem;font-weight:600;color:var(--muted);letter-spacing:.04em;}
+.fg input,.fg select,.fg textarea{background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:.8rem 1rem;color:var(--dark);font-family:'DM Sans',sans-serif;font-size:.87rem;outline:none;transition:border .2s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--accent);}
+.fg textarea{height:100px;resize:vertical;}
+.cf-submit{width:100%;padding:.95rem;background:linear-gradient(135deg,#8b6914,#c9a84c);color:#fff;border:none;border-radius:8px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .25s;letter-spacing:.03em;}
+.cf-submit:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(139,105,20,.35);}
+
+/* CTA BANNER */
+.cta-banner{background:linear-gradient(135deg,#1a1209,#2d1f0a);padding:5rem 6%;text-align:center;position:relative;overflow:hidden;}
+.cta-banner::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(201,168,76,.03) 0,rgba(201,168,76,.03) 1px,transparent 0,transparent 50%);background-size:20px 20px;}
+.cta-banner .sec-title{color:#f5ecd7;margin-bottom:.8rem;}
+.cta-banner p{color:rgba(245,236,215,.45);font-size:.92rem;margin-bottom:2rem;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.85;}
+
+/* FOOTER */
+footer{background:var(--dark);padding:2.5rem 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;border-top:1px solid rgba(201,168,76,.1);}
+.footer-brand{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;color:#f5ecd7;}
+footer p{font-size:.75rem;color:rgba(245,236,215,.3);}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-links a{font-size:.75rem;color:rgba(245,236,215,.3);text-decoration:none;transition:color .2s;}
+.footer-links a:hover{color:var(--accent2);}
+
+/* NOTIF */
+.notif{position:fixed;bottom:2rem;right:2rem;background:#fff;border:1px solid var(--border);border-radius:14px;padding:1rem 1.2rem;box-shadow:0 16px 40px rgba(0,0,0,.12);display:none;align-items:flex-start;gap:.7rem;z-index:300;max-width:300px;animation:slideUp .35s cubic-bezier(.34,1.56,.64,1);}
+@keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+.notif.show{display:flex;}
+.n-ic{font-size:1.2rem;flex-shrink:0;}
+.n-bd .nt{font-size:.82rem;font-weight:700;color:var(--dark);}
+.n-bd .nb{font-size:.73rem;color:var(--muted);margin-top:.15rem;}
+.n-cl{margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:all .65s cubic-bezier(.4,0,.2,1);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.rd1{transition-delay:.1s;}.rd2{transition-delay:.2s;}.rd3{transition-delay:.3s;}
+
+/* MOBILE */
+@media(max-width:1024px){
+  #hero{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .about-layout{grid-template-columns:1fr;gap:3rem;}
+  .about-img-side{display:none;}
+  .contact-layout{grid-template-columns:1fr;}
+  .exp-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:768px){
+  nav{padding:.8rem 4%;}
+  .nav-links,.nav-contact{display:none;}
+  .ham{display:flex;}
+  section{padding:4rem 4%;}
+  .cta-banner{padding:4rem 4%;}
+  footer{padding:2rem 4%;flex-direction:column;text-align:center;}
+  .footer-links{justify-content:center;}
+  .exp-grid{grid-template-columns:1fr;}
+  .svc-grid{grid-template-columns:1fr;}
+  .test-grid{grid-template-columns:1fr;}
+  .skills-layout{grid-template-columns:1fr;}
+  .cf-row{grid-template-columns:1fr;}
+  .hero-btns{flex-direction:column;}
+  .about-highlights{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  h1{font-size:2.5rem;}
+  .hero-stats{gap:1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <div class="nav-name">Özkan Beşer</div>
+    <div class="nav-title">Muhasebe Müdürü</div>
+  </div>
+  <div class="nav-links">
+    <a href="#about">Hakkımda</a>
+    <a href="#expertise">Uzmanlık</a>
+    <a href="#experience">Deneyim</a>
+    <a href="#services">Hizmetler</a>
+    <a href="#contact">İletişim</a>
+  </div>
+  <a href="#contact" class="nav-contact">İletişime Geç</a>
+  <button class="ham" onclick="document.getElementById('mn').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mob-nav" id="mn">
+  <a href="#about" onclick="document.getElementById('mn').classList.remove('open')">Hakkımda</a>
+  <a href="#expertise" onclick="document.getElementById('mn').classList.remove('open')">Uzmanlık</a>
+  <a href="#experience" onclick="document.getElementById('mn').classList.remove('open')">Deneyim</a>
+  <a href="#services" onclick="document.getElementById('mn').classList.remove('open')">Hizmetler</a>
+  <a href="#contact" onclick="document.getElementById('mn').classList.remove('open')">İletişim</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-eyebrow">
+      <div class="hero-line"></div>
+      <div class="hero-eyebrow-text">Certified Financial Professional</div>
+    </div>
+    <h1>Özkan<br><em>Beşer</em></h1>
+    <div class="hero-role">Muhasebe Müdürü & Mali Danışman</div>
+    <p class="hero-desc">18+ yıllık kurumsal muhasebe deneyimiyle finansal raporlama, vergi planlaması ve mali denetim süreçlerinde güvenilir çözümler üretiyorum.</p>
+    <div class="hero-btns">
+      <button class="btn-gold" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">İletişime Geç</button>
+      <a href="#experience" class="btn-outline">Deneyimlerimi Gör</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-n">18+</div><div class="hs-l">Yıl Deneyim</div></div>
+      <div class="hs"><div class="hs-n">200+</div><div class="hs-l">Tamamlanan Denetim</div></div>
+      <div class="hs"><div class="hs-n">₺4B+</div><div class="hs-l">Yönetilen Bütçe</div></div>
+      <div class="hs"><div class="hs-n">50+</div><div class="hs-l">Kurumsal Müşteri</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-bg"></div>
+    <div class="hero-photo-wrap">
+      <img class="hero-photo" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80" alt="Özkan Beşer">
+      <div class="hero-photo-overlay"></div>
+    </div>
+    <div class="hero-card-float">
+      <div class="hcf-top">Bu Yıl</div>
+      <div class="hcf-num">₺847M</div>
+      <div class="hcf-sub">Denetlenen Ciro</div>
+    </div>
+    <div class="hero-card-float2">
+      <div class="hcf2-row"><div class="hcf2-dot"></div><div class="hcf2-text">Müsait — Yeni Projeler</div></div>
+      <div class="hcf2-sub">Nisan 2025'ten itibaren</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-wrap">
+    <div class="about-layout">
+      <div class="about-img-side reveal">
+        <div class="about-frame">
+          <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=600&q=80" alt="Muhasebe">
+          <div class="about-frame-border"></div>
+        </div>
+        <div class="about-badge">
+          <div class="ab-n">18+</div>
+          <div class="ab-l">Yıl Sektör Deneyimi</div>
+        </div>
+      </div>
+      <div class="about-text">
+        <div>
+          <div class="sec-eyebrow"><div class="sec-line"></div><div class="sec-tag">Hakkımda</div></div>
+          <h2 class="sec-title">Rakamların Arkasındaki<br>Stratejik Bakış</h2>
+        </div>
+        <p>İstanbul Üniversitesi İşletme Fakültesi'nden mezun olduğum 2006 yılından bu yana kurumsal muhasebe, finansal raporlama ve vergi hukuku alanlarında faaliyet gösteriyorum. Başta imalat, perakende ve inşaat sektörleri olmak üzere pek çok farklı sektörde büyük ölçekli şirketlerin mali yapılarını yönettim.</p>
+        <p>SMMM unvanıyla bağımsız denetim deneyimimin yanı sıra, kurumsal şirketlerde muhasebe müdürü olarak yürüttüğüm görevlerde hem teknik doğruluk hem de stratejik yaklaşımı bir arada sunuyorum.</p>
+        <div class="about-highlights">
+          <div class="ahl reveal rd1"><div class="ahl-ic">📊</div><h4>Finansal Raporlama</h4><p>TFRS & IFRS uyumlu konsolide raporlar</p></div>
+          <div class="ahl reveal rd2"><div class="ahl-ic">🏛️</div><h4>Vergi Planlaması</h4><p>Kurumlar vergisi optimizasyonu</p></div>
+          <div class="ahl reveal rd1"><div class="ahl-ic">🔍</div><h4>İç Denetim</h4><p>Risk tabanlı denetim süreçleri</p></div>
+          <div class="ahl reveal rd2"><div class="ahl-ic">💼</div><h4>Ekip Yönetimi</h4><p>25 kişilik muhasebe ekibi liderliği</p></div>
+        </div>
+        <div>
+          <div style="font-size:.72rem;color:var(--muted);margin-bottom:.5rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;">Sertifikalar & Lisanslar</div>
+          <div class="sert-strip">
+            <span class="stag">SMMM</span>
+            <span class="stag">CPA (ABD)</span>
+            <span class="stag">CIA</span>
+            <span class="stag">TFRS Uzmanı</span>
+            <span class="stag">Bağımsız Denetçi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="sec-wrap">
+    <div class="exp-header">
+      <div>
+        <div class="sec-eyebrow"><div class="sec-line"></div><div class="sec-tag">Uzmanlık Alanları</div></div>
+        <h2 class="sec-title" style="color:#f5ecd7;">Temel Yetkinlikler</h2>
+      </div>
+    </div>
+    <div class="exp-grid">
+      <div class="ec reveal rd1">
+        <div class="ec-icon">📑</div>
+        <h3>Finansal Raporlama</h3>
+        <p>TFRS, IFRS ve VUK uyumlu bilanço, gelir tablosu ve nakit akışı raporları. Konsolide finansal tablo hazırlama.</p>
+        <div class="ec-tags"><span class="et">TFRS</span><span class="et">IFRS</span><span class="et">Konsolidasyon</span></div>
+      </div>
+      <div class="ec reveal rd2">
+        <div class="ec-icon">🏛️</div>
+        <h3>Vergi Hukuku & Planlama</h3>
+        <p>Kurumlar vergisi, KDV, stopaj ve ÖTV beyannameleri. Vergi avantajlı yapıların tasarımı ve uyum yönetimi.</p>
+        <div class="ec-tags"><span class="et">Kurumlar V.</span><span class="et">KDV</span><span class="et">Transfer Fiyatı</span></div>
+      </div>
+      <div class="ec reveal rd3">
+        <div class="ec-icon">🔍</div>
+        <h3>Bağımsız & İç Denetim</h3>
+        <p>Risk tabanlı iç denetim programları, hileli işlem tespiti ve kontrol zayıflıklarının raporlanması.</p>
+        <div class="ec-tags"><span class="et">CIA</span><span class="et">Risk Denetimi</span><span class="et">İç Kontrol</span></div>
+      </div>
+      <div class="ec reveal rd1">
+        <div class="ec-icon">💰</div>
+        <h3>Bütçe & Maliyet Yönetimi</h3>
+        <p>Yıllık bütçe planlaması, maliyet merkezi analizi, sapma raporları ve karlılık analizleri.</p>
+        <div class="ec-tags"><span class="et">Bütçeleme</span><span class="et">Maliyet Analizi</span><span class="et">KPI</span></div>
+      </div>
+      <div class="ec reveal rd2">
+        <div class="ec-icon">🤝</div>
+        <h3>M&A Mali Due Diligence</h3>
+        <p>Şirket birleşme ve satın almalarda finansal durum tespiti, değerleme desteği ve risk analizi.</p>
+        <div class="ec-tags"><span class="et">Due Diligence</span><span class="et">Değerleme</span><span class="et">M&A</span></div>
+      </div>
+      <div class="ec reveal rd3">
+        <div class="ec-icon">⚙️</div>
+        <h3>ERP & Muhasebe Sistemleri</h3>
+        <p>SAP FI/CO, Logo Kurumum, Netsis ve Oracle Financials implementasyonu ve süreç optimizasyonu.</p>
+        <div class="ec-tags"><span class="et">SAP FI/CO</span><span class="et">Logo</span><span class="et">Netsis</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-wrap">
+    <div class="sec-eyebrow"><div class="sec-line"></div><div class="sec-tag">Kariyer</div></div>
+    <h2 class="sec-title">İş Deneyimi</h2>
+    <p class="sec-sub">Farklı sektör ve ölçeklerdeki kurumsal muhasebe liderliği deneyimi.</p>
+    <div class="tl">
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-period">2018 — Günümüz</div>
+        <div class="tl-box">
+          <div class="tl-role">Muhasebe Müdürü</div>
+          <div class="tl-company">Merkez Holding A.Ş. — İstanbul</div>
+          <div class="tl-bullets">
+            <div class="tlb">5 bağlı ortaklığı kapsayan konsolide finansal tabloları TFRS uyumlu biçimde hazırlıyorum; dış denetçilere karşı sürecin tamamını koordine ediyorum.</div>
+            <div class="tlb">25 kişilik muhasebe departmanını yönetiyor, haftalık performans takibi ve aylık kapanış takvimini disiplinle uyguluyorum.</div>
+            <div class="tlb">SAP S/4HANA geçiş projesinde CFO'ya raporlayan mali iş birimi temsilcisi olarak görev aldım; geçiş 3 ay önde tamamlandı.</div>
+            <div class="tlb">Yıllık ₺2,4 milyar cirolu holdingde kurumlar vergisi etkin oranını %22'den %17'ye indiren optimizasyon çalışmasını hayata geçirdim.</div>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-period">2013 — 2018</div>
+        <div class="tl-box">
+          <div class="tl-role">Kıdemli Muhasebe Uzmanı</div>
+          <div class="tl-company">Anadolu İnşaat San. A.Ş. — İstanbul</div>
+          <div class="tl-bullets">
+            <div class="tlb">Büyük ölçekli konut projeleri için maliyet muhasebesi sistemi kurdum; proje bazlı karlılık raporları CFO'ya sunuldu.</div>
+            <div class="tlb">KDV iade süreçlerini yeniden yapılandırdım, geri iade süresini 8 aydan 3 aya indirdim.</div>
+            <div class="tlb">Transfer fiyatlandırması politikasını oluşturarak vergi incelemesi riskini önemli ölçüde azalttım.</div>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-period">2009 — 2013</div>
+        <div class="tl-box">
+          <div class="tl-role">Muhasebe Uzmanı</div>
+          <div class="tl-company">PwC Türkiye — İstanbul</div>
+          <div class="tl-bullets">
+            <div class="tlb">Büyük ve orta ölçekli 30+ müşteride bağımsız denetim çalışmalarında görev aldım.</div>
+            <div class="tlb">IFRS raporlama geçiş projelerinde Türk şirketlerine danışmanlık hizmeti verdim.</div>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-period">2006 — 2009</div>
+        <div class="tl-box">
+          <div class="tl-role">Muhasebe Stajyeri & Uzman Yrd.</div>
+          <div class="tl-company">Deloitte Türkiye — İstanbul</div>
+          <div class="tl-bullets">
+            <div class="tlb">Denetim ekiplerinde saha çalışmaları yürüttüm. SMMM stajını bu dönemde tamamlayarak lisansımı aldım.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="sec-wrap">
+    <div class="sec-eyebrow"><div class="sec-line"></div><div class="sec-tag">Hizmetler</div></div>
+    <h2 class="sec-title">Neler Sunuyorum?</h2>
+    <p class="sec-sub">Kurumsal şirketlere ve KOBİ'lere özel, sonuç odaklı mali danışmanlık hizmetleri.</p>
+    <div class="svc-grid">
+      <div class="svc reveal rd1"><div class="svc-ic">📊</div><div class="svc-body"><h3>Finansal Tablo Hazırlama</h3><p>TFRS / IFRS uyumlu bilanço, gelir tablosu ve nakit akışı raporlarının hazırlanması. Bağımsız denetim öncesi hazırlık danışmanlığı.</p></div></div>
+      <div class="svc reveal rd2"><div class="svc-ic">🏛️</div><div class="svc-body"><h3>Vergi Danışmanlığı</h3><p>Kurumsal vergi beyannameleri, KDV iade takibi, transfer fiyatlandırması ve vergi incelemelerinde temsil hizmetleri.</p></div></div>
+      <div class="svc reveal rd1"><div class="svc-ic">🔍</div><div class="svc-body"><h3>İç Denetim & Kontrol</h3><p>Şirketlerin iç kontrol sistemlerinin değerlendirilmesi, süreç iyileştirme önerileri ve yönetim kuruluna raporlama.</p></div></div>
+      <div class="svc reveal rd2"><div class="svc-ic">💡</div><div class="svc-body"><h3>Mali Due Diligence</h3><p>Yatırım, birleşme ve satın alma süreçlerinde kapsamlı finansal durum tespiti ve risk değerlendirmesi.</p></div></div>
+      <div class="svc reveal rd1"><div class="svc-ic">⚙️</div><div class="svc-body"><h3>ERP Muhasebe Danışmanlığı</h3><p>SAP FI/CO, Logo ve Netsis gibi ERP sistemlerinde muhasebe modülü kurulumu, eğitim ve optimizasyon.</p></div></div>
+      <div class="svc reveal rd2"><div class="svc-ic">📈</div><div class="svc-body"><h3>Bütçe & Raporlama Sistemi</h3><p>Şirketin stratejik hedefleriyle uyumlu yıllık bütçe süreci tasarımı, aylık performans raporları ve yönetici dashboardları.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-wrap">
+    <div class="sec-eyebrow"><div class="sec-line"></div><div class="sec-tag">Teknik Yetkinlik</div></div>
+    <h2 class="sec-title">Uzmanlık Düzeyleri</h2>
+    <div class="skills-layout">
+      <div class="skill-grp reveal">
+        <div class="sg-head">Muhasebe & Finans</div>
+        <div class="sk-item"><div class="sk-row"><span class="sk-name">TFRS / IFRS Raporlama</span><span class="sk-pct">98%</span></div><div class="sk-bar"><div class="sk-fill" style="width:98%"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span class="sk-name">Vergi Hukuku</span><span class="sk-pct">95%</span></div><div class="sk-bar"><div class="sk-fill" style="width:95%"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span class="sk-name">Konsolide Tablolar</span><span class="sk-pct">93%</span></div><div class="sk-bar"><div class="sk-fill" style="width:93%"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span class="sk-name">Bütçe & Maliyet Analizi</span><span class="sk-pct">92%</span></div><div class="sk-bar"><div class="sk-fill" style="width:92%"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span class="sk-name">Bağımsız Denetim</span><span class="sk-pct">90%</span></div><div class="sk-bar"><div class="sk-fill" style="width:90%"></div></div></div>
+      </div>
+      <div class="skill-grp reveal rd1">
+        <div class="sg-head">Teknoloji & Yazılım</div>
+        <div class="sk-item"><div class="sk-row"><span class="sk-name">SAP FI/CO</span><span class="sk-pct">88%</span></div><div class="sk-bar"><div class="sk-fill" style="width:88%"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span class="sk-name">Logo Kurumum</span><span class="sk-pct">92%</span></div><div class="sk-bar"><div class="sk-fill" style="width:92%"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span class="sk-name">Excel / Power BI</span><span class="sk-pct">95%</span></div><div class="sk-bar"><div class="sk-fill" style="width:95%"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span class="sk-name">Netsis ERP</span><span class="sk-pct">85%</span></div><div class="sk-bar"><div class="sk-fill" style="width:85%"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span class="sk-name">Oracle Financials</span><span class="sk-pct">78%</span></div><div class="sk-bar"><div class="sk-fill" style="width:78%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="sec-wrap">
+    <div class="sec-eyebrow"><div class="sec-line" style="background:var(--accent2)"></div><div class="sec-tag" style="color:var(--accent2)">Referanslar</div></div>
+    <h2 class="sec-title" style="color:#f5ecd7;">Çalıştığım Kurumlar Ne Dedi?</h2>
+    <div class="test-grid">
+      <div class="tc reveal rd1">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-text">"Özkan Bey, holdingimizin konsolide muhasebe süreçlerini en ince ayrıntısına kadar kurguladı. TFRS geçişinde ekibinin profesyonelliği ve zamanında teslimattan son derece memnun kaldık."</p>
+        <div class="tc-user"><div class="tc-av" style="background:#8b6914">AK</div><div><div class="tc-name">Ahmet Koçak</div><div class="tc-role">CFO — Merkez Holding</div></div></div>
+      </div>
+      <div class="tc reveal rd2">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-text">"Vergi incelememizde Özkan Bey'in hazırladığı dosyalar sayesinde sıfır tarhiyatla kapattık. Transfer fiyatlandırması konusundaki bilgisi ve özgüveni rakipsiz."</p>
+        <div class="tc-user"><div class="tc-av" style="background:#c9a84c">SY</div><div><div class="tc-name">Selin Yaman</div><div class="tc-role">Genel Müdür — Anadolu İnşaat</div></div></div>
+      </div>
+      <div class="tc reveal rd3">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-text">"Due diligence sürecinde kısa sürede tüm riskleri masaya yatırdı. Raporları sade ama derinlikli; yönetim kurulumuz rahatlıkla karar verebildi. Kesinlikle tavsiye ederim."</p>
+        <div class="tc-user"><div class="tc-av" style="background:#2d5a27">MÇ</div><div><div class="tc-name">Murat Çelik</div><div class="tc-role">Yönetim Kurulu Üyesi</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="sec-eyebrow" style="justify-content:center;margin-bottom:.7rem;"><div class="sec-line"></div><div class="sec-tag">Hadi Konuşalım</div><div class="sec-line"></div></div>
+  <h2 class="sec-title">Mali Süreçlerinizi Birlikte Güçlendirelim</h2>
+  <p>Finansal raporlama, vergi planlaması veya denetim konularında profesyonel destek için iletişime geçin. İlk görüşme ücretsizdir.</p>
+  <button class="btn-gold" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Ücretsiz Görüşme Talep Et</button>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-wrap">
+    <div class="sec-eyebrow"><div class="sec-line"></div><div class="sec-tag">İletişim</div></div>
+    <h2 class="sec-title">Benimle İletişime Geçin</h2>
+    <div class="contact-layout">
+      <div class="contact-left">
+        <p>Proje teklifleri, danışmanlık görüşmeleri veya herhangi bir mali konu için doğrudan ulaşabilirsiniz. En geç 24 saat içinde geri dönüş yapılır.</p>
+        <div class="ci-list">
+          <div class="ci-row"><div class="ci-ico">📧</div><div><div class="ci-lbl">E-posta</div><div class="ci-val">ozkan.beser@mali.com</div></div></div>
+          <div class="ci-row"><div class="ci-ico">📱</div><div><div class="ci-lbl">Telefon</div><div class="ci-val">+90 532 000 00 00</div></div></div>
+          <div class="ci-row"><div class="ci-ico">📍</div><div><div class="ci-lbl">Konum</div><div class="ci-val">İstanbul / Türkiye</div></div></div>
+          <div class="ci-row"><div class="ci-ico">💼</div><div><div class="ci-lbl">Durum</div><div class="ci-val" style="color:#059669;">Yeni projelere açık</div></div></div>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <div class="cf-row">
+          <div class="fg"><label>Ad Soyad</label><input type="text" placeholder="Adınız Soyadınız"></div>
+          <div class="fg"><label>E-posta</label><input type="email" placeholder="ornek@email.com"></div>
+        </div>
+        <div class="fg"><label>Şirket / Kurum</label><input type="text" placeholder="Şirketinizin adı"></div>
+        <div class="fg">
+          <label>Hizmet Türü</label>
+          <select>
+            <option>Seçiniz...</option>
+            <option>Finansal Raporlama</option>
+            <option>Vergi Danışmanlığı</option>
+            <option>İç Denetim</option>
+            <option>Mali Due Diligence</option>
+            <option>ERP Danışmanlığı</option>
+            <option>Diğer</option>
+          </select>
+        </div>
+        <div class="fg"><label>Mesaj</label><textarea placeholder="Projenizi veya ihtiyacınızı kısaca anlatın..."></textarea></div>
+        <button class="cf-submit" onclick="sendMsg()">Mesaj Gönder →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">Özkan Beşer — SMMM</div>
+  <p>© 2025 Özkan Beşer. Tüm hakları saklıdır.</p>
+  <div class="footer-links">
+    <a href="#about">Hakkımda</a>
+    <a href="#expertise">Uzmanlık</a>
+    <a href="#contact">İletişim</a>
+  </div>
+</footer>
+
+<div class="notif" id="notif">
+  <div class="n-ic" id="nIco">🔔</div>
+  <div class="n-bd"><div class="nt" id="nT">Bildirim</div><div class="nb" id="nB">Mesaj</div></div>
+  <button class="n-cl" onclick="document.getElementById('notif').classList.remove('show')">×</button>
+</div>
+
+<script>
+function showNotif(ico,t,b){
+  document.getElementById('nIco').textContent=ico;
+  document.getElementById('nT').textContent=t;
+  document.getElementById('nB').textContent=b;
+  const n=document.getElementById('notif');
+  n.classList.add('show');
+  setTimeout(()=>n.classList.remove('show'),4500);
+}
+function sendMsg(){showNotif('✅','Mesajınız İletildi','En kısa sürede size geri dönüş yapılacaktır.');}
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+setTimeout(()=>showNotif('👋','Hoş Geldiniz','Özkan Beşer\'in profesyonel profiline hoş geldiniz.'),2000);
+</script>
+</body>
+</html>
